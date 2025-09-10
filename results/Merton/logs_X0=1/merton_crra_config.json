@@ -1,0 +1,30 @@
+{
+  "eqn_config": {
+    "_comment": "Merton consumption-investment problem with CRRA utility and exponential discounting",
+    "eqn_name": "MertonCRRA",
+    "total_time": 1.0,
+    "dim": 1,
+    "num_time_interval": 100,
+    "X0": 1.0,
+    "mu": 0.1,
+    "r": 0.05,
+    "sigma": 0.2,
+    "gamma": 2.0,
+    "rho": 0.05,
+    "epsilon": 1.0
+  },
+  "net_config": {
+    "num_hiddens": [
+      64,
+      64
+    ],
+    "initial_lr": 0.0003,
+    "end_lr": 1e-05,
+    "num_iterations": 1000,
+    "batch_size": 1024,
+    "valid_size": 1024,
+    "logging_frequency": 1000,
+    "dtype": "float32",
+    "verbose": true
+  }
+}

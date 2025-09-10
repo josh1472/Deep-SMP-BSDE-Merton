@@ -1,0 +1,35 @@
+{
+  "eqn_config": {
+    "_comment": "Merton-Heston consumption-investment with CRRA utility",
+    "eqn_name": "MertonHestonCRRA",
+    "total_time": 1.0,
+    "dim": 2,
+    "num_time_interval": 100,
+    "X0": 1.0,
+    "v0": 0.04,
+    "mu": 0.10,
+    "r": 0.05,
+    "gamma": 2.0,
+    "rho": 0.05,         
+    "epsilon": 1.0,
+    "kappa_v": 2.0,
+    "theta_v": 0.04, 
+    "xi": 0.1,
+    "rho_sv": -0.7
+  },
+  "net_config": {
+    "num_hiddens": [64, 64],
+    "initial_lr": 5e-4,
+    "end_lr": 1e-6,
+    "num_iterations": 1000,
+    "batch_size": 1024,
+    "valid_size": 1024,
+    "logging_frequency": 100,
+    "dtype": "float32",
+    "verbose": true,
+    "grad_clip_norm": 3.0,
+    "grad_skip_norm": 5e2,
+    "zero_nan_grads": true,
+    "v_clip_floor": 1e-3
+  }
+}
