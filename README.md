@@ -1,8 +1,15 @@
 # Deep SMP-BSDE Merton & Merton–Heston Solver in TensorFlow
 
-This solver conttributes partly for my dissertation towards the completion of my Msc in Financial Mathematics with Data Science at the University of Bath.  
+This solver contributes partly for my dissertation towards the completion of my MSc in Financial Mathematics with Data Science at the University of Bath.  
 
-The Merton_Heston_Deep_SMP_BSDE package approximates numerical solutions to the Merton consumption-investment problem with Heston stochastic volatility under CRRA utility and exponential discounting. It solves a non-linear HJB equation, that can't be solved analytically, by learning adjoints \((P,Q)\) through neural networks. 
+The `Merton_Heston_Deep_SMP_BSDE` package approximates numerical solutions to the Merton consumption-investment problem with Heston stochastic volatility under CRRA utility and exponential discounting. It solves a non-linear HJB equation, that cannot be solved analytically, by learning adjoints \((P,Q)\) through neural networks. 
+
+The `Merton_Deep_SMP_BSDE` package is the benchmark solver used to compare the constant-volatility case against the Merton-Heston solver when \(\xi=0\).
+
+The results folder contains training logs in a .csv file and plots for both the Merton and Merton-Heston solvers using similar sets of parameters. 
+
+The code uses DeepBSDE (TensorFlow, by Han et al.) - https://github.com/frankhan91/DeepBSDE as a baseline, extending the framework to deep SMP-BSDE and the Merton/Merton-Heston problems. 
+
 
 ## Training
 
