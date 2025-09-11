@@ -85,4 +85,4 @@ class MertonCRRA(Equation):
         dtype = x.dtype
         rho_T = tf.constant(self.rho * self.total_time, dtype=dtype)
         epsilon = tf.constant(self.epsilon, dtype=dtype)
-        return epsilon * tf.pow(tf.maximum(x, tf.cast(1e-12, dtype)), -self.gamma) * tf.exp(-rho_T)
+        return - epsilon ** self.gamma * tf.pow(tf.maximum(x, tf.cast(1e-12, dtype)), -self.gamma) * tf.exp(-rho_T)

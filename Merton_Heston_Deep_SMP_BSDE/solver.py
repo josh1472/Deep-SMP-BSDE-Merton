@@ -348,8 +348,8 @@ class SMPBSDESolver(tf.keras.Model):
         (Px_T, Pv_T) = terminal_adjoints
         g_x = self.bsde.grad_gx_tf(x_T)
         g_v = self.bsde.grad_gv_tf(v_T)
-        loss_x = tf.reduce_mean(tf.square(Px_T - g_x))
-        loss_v = tf.reduce_mean(tf.square(Pv_T - g_v))
+        loss_x = tf.reduce_mean(tf.square(Px_T + g_x))
+        loss_v = tf.reduce_mean(tf.square(Pv_T + g_v))
         return loss_x + loss_v, loss_x, loss_v
 
 

@@ -1,9 +1,12 @@
 # Deep SMP-BSDE Merton & Merton–Heston Solver in TensorFlow
 
+This solver conttributes partly for my dissertation towards the completion of my Msc in Financial Mathematics with Data Science at the University of Bath.  
+
+The Merton_Heston_Deep_SMP_BSDE package approximates numerical solutions to the Merton consumption-investment problem with Heston stochastic volatility under CRRA utility and exponential discounting. It solves a non-linear HJB equation, that can't be solved analytically, by learning adjoints \((P,Q)\) through neural networks. 
 
 ## Training
 
-Recommended (uses the repository-level config and writes under `results/Merton_Heston/`):
+Recommended runner:
 
 ```bash
 python Merton_Heston_Deep_SMP_BSDE/runner.py
@@ -23,9 +26,9 @@ python Merton_Heston_Deep_SMP_BSDE/main.py \
 
 ## Merton benchmark (`MertonCRRA`) - simple benchmark 
 
-The **Merton** module is the lightweight benchmark: constant volatility, closed-form risky allocation and the solver learns only the initial adjoint \(P(0)\).
+The Merton module is the lightweight benchmark: constant volatility, closed-form risky allocation and the solver learns only the initial adjoint \(P(0)\).
 
-**Run it once (no sweep):**
+**Run it once without sweeping:**
 ```bash
 python Merton_Deep_SMP_BSDE/main.py \
   --config_path=configs/MertonCRRA.json \
@@ -38,9 +41,9 @@ python Merton_Deep_SMP_BSDE/main.py \
 
 A thin wrapper around `main.py` that assembles the flags for the config path, sweep values, fixed parameters and then calls `main(argv)`. Use it for reproducible, single-command runs.
 
-**Default behaviour:** runs a single sweep of Heston parameters using the repo-level config and saves under `results/Merton_Heston/`.
+Runs a single sweep of Heston parameters using the repo-level config and saves under `results/Merton_Heston/`.
 
-**Change the sweep:** set exactly one parameter to a grid (e.g. `--xi_grid=...`) and pin the others with `--*_fixed`. Update `--exp_name` to reflect the new sweep.
+To change the sweep, set exactly one parameter to a grid (e.g. `--xi_grid=...`) and pin the others with `--*_fixed`. Update `--exp_name` to reflect the new sweep.
 
 **Run:**
 ```bash

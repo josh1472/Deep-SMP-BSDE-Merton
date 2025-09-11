@@ -143,7 +143,7 @@ class MertonHestonCRRA(Equation):
     def grad_gx_tf(self, x):
         dtype = x.dtype
         rho_T = tf.constant(self.rho * self.total_time, dtype=dtype)
-        return self.epsilon * tf.pow(tf.maximum(x, tf.cast(1e-3, dtype)), tf.cast(-self.gamma, dtype)) * tf.exp(rho_T * tf.cast(-1.0, dtype))
+        return - self.epsilon ** self.gamma * tf.pow(tf.maximum(x, tf.cast(1e-3, dtype)), tf.cast(-self.gamma, dtype)) * tf.exp(rho_T * tf.cast(-1.0, dtype))
 
 
     # ---------------------------------------------------------------------

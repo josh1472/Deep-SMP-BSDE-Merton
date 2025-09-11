@@ -157,7 +157,7 @@ class SMPBSDESolver(tf.keras.Model):
     # ---------------------------------------------------------------------
     def compute_loss(self, X_T, P_T):
         g_x = self.bsde.grad_g_tf(X_T)
-        return tf.reduce_mean(tf.square(P_T - g_x))
+        return tf.reduce_mean(tf.square(P_T + g_x))
 
     # ---------------------------------------------------------------------
     # Single training step
